@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+
+
+{% block content %}
+
+<section >
+    <div class="row mt-6">
+    <div class="col-5 mt-6 m-auto ">
+        <div class="card ">
+            <div class="card-header fw-bold text-center">insert into emp</div>
+            <div class="card-body">
+                <form action="" method="POST">
+                    {% csrf_token %}
+                    <div class="row mb-4">
+                        <label for="deptno " class="col-4">Enter empno </label>
+                        <div class="col-6">
+                            <input type="text" name="empno" id="" class="form-control">
+                        </div>
+                    </div>
+                    <div class="row mb-4">
+                        <label for="deptno " class="col-4">Enter ename </label>
+                        <div class="col-6">
+                            <input type="text" name="ename" id="" class="form-control">
+                        </div>
+                    </div>
+                    <div class="row mb-4">
+                        <label for="deptno " class="col-4">Enter job </label>
+                        <div class="col-6">
+                            <input type="text" name="job" id="" class="form-control">
+                        </div>
+                    </div>
+
+                          <div class="row mb-4">
+                        <label for="deptno " class="col-4">Enter sal </label>
+                        <div class="col-6">
+                            <input  type="number" name="sal" id="" class="form-control">
+                        </div>
+                    </div>
+                          <div class="row mb-4">
+                        <label for="deptno " class="col-4">Enter comm </label>
+                        <div class="col-6">
+                            <input type="text" name="comm" id="" class="form-control">
+                        </div>
+                    </div>
+                          <div class="row mb-4">
+                        <label for="deptno " class="col-4">Enter hiredate </label>
+                        <div class="col-6">
+                            <input type="date" name="hiredate" id="" class="form-control">
+                        </div>
+                    </div>
+                    <div class="row mb-4">
+                        <label for="deptno " class="col-4">Enter deptno </label>
+                        <div class="col-6">
+                            <select name="deptno" id="">
+                                {% for dept in DO %}
+                                <option value="{{dept.deptno}}">{{dept.deptno}}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="row mb-4">
+                        <label for="deptno " class="col-4">Enter mgr </label>
+                        <div class="col-6">
+                            <select name="mgr" id="">
+                                {% if EO %}
+
+                                
+                                {% for emp in EO %}
+                                <option value="{{emp.empno}}">{{emp.empno}}</option>
+                                {% endfor %}
+                                {% else %}
+                                <option value=''>None</option>
+
+                                {% endif %}
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="row mb-4">
+                        
+                        <div class="col-6">
+                            <input type="submit" value="insert" class="btn btn-primary">
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+</section>
+{% endblock %}
